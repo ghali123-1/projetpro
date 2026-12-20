@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventaire des dispositifs médicaux</title>
+  <style>
+    /* ---------- Base ---------- */
+    * {
+      box-sizing: border-box;
+    }
+ 
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #1f2d3a;
+      background-color: #f2f6f8;
+    }
+ 
+    h1, h2 {
+      margin: 0;
+    }
+ 
+    /* ---------- En-tête et menu ---------- */
+    #entete {
+      background-color: #0b5c6b;
+      color: #ffffff;
+      padding: 20px 30px;
+    }
+ 
+    #entete h1 {
+      font-size: 24px;
+    }
+ 
+    #menu {
+      list-style: none;
+      margin: 12px 0 0 0;
+      padding: 0;
+    }
+ 
+    #menu li {
+      display: inline-block;
+      margin-right: 20px;
+    }
+ 
+    #menu a {
+      color: #d6eef2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+ 
+    #menu a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Contenu ---------- */
+    #contenu {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+ /* border radius permet de créer des coins arrondis*/
+    .bloc {
+      background-color: #ffffff;
+      border: 1px solid #d3dde3;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+/*padding c'est l'espace entre le texte et le bord du bloc */
+/*margin c'est l'espace entre le bloc et les autres éléments de la page */
+/*margin-bottom c'est l espace entre le bloc et,l'élement qui se trouve en dessous */ 
+    .bloc h2 {
+      font-size: 20px;
+      color: #0b5c6b;
+      margin-bottom: 16px;
+    }
+ 
+    /* ---------- Formulaires ---------- */
+    .ligne {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+ 
+    .champ {
+      flex: 1 1 180px;
+    }
+ 
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+ 
+    input, select {
+      width: 100%;
+      padding: 8px;
+      font-size: 15px;
+      border: 1px solid #aebcc5;
+      border-radius: 4px;
+      background-color: #ffffff;
+    }
+ 
+    input:focus, select:focus, button:focus, a:focus {
+      outline: 3px solid #f2b705;
+      outline-offset: 1px;
+    }
+ 
+    button {
+      padding: 9px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffffff;
+      background-color: #0b5c6b;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+ 
+    button:hover {
+      background-color: #084653;
+    }
+ 
+    button.secondaire {
+      color: #0b5c6b;
+      background-color: #e3eef1;
+    }
+ 
+    button.secondaire:hover {
+      background-color: #cfe2e7;
+    }
+ 
+    /* ---------- Tableau ---------- */
+    .tableau-conteneur {
+      overflow-x: auto;
+    }
+ 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+ 
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #e0e7ec;
+      white-space: nowrap;
+    }
+ 
+    th {
+      background-color: #e3eef1;
+      color: #0b5c6b;
+    }
+ 
+    tr:hover td {
+      background-color: #f7fafb;
+    }
+ 
+    /* ---------- États ---------- */
+    .etat {
+      display: inline-block;
+      padding: 2px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      border-radius: 12px;
+    }
+ 
+    .en-service {
+      color: #14532d;
+      background-color: #d4f1dd;
+    }
+ 
+    .en-panne {
+      color: #7f1d1d;
+      background-color: #fbd9d9;
+    }
+ 
+    .en-maintenance {
+      color: #7a4a00;
+      background-color: #fde9b8;
+    }
+ 
+    /* ---------- Liens d'action ---------- */
+    .lien {
+      color: #0b5c6b;
+      margin-right: 8px;
+    }
+ 
+    .lien.danger {
+      color: #b42318;
+    }
+ 
+    /* ---------- Pied de page ---------- */
+    #pied {
+      text-align: center;
+      font-size: 14px;
+      color: #5b6b78;
+      padding: 20px;
+    }
+ 
+    /* ---------- Petits écrans ---------- */
+    @media (max-width: 600px) {
+      #entete {
+        padding: 16px;
+      }
+ 
+      #entete h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!--id: permet d'identifier un élement précis de la page-->  
+<!--il peut etre utilisé qu'une seule fois et dans le css commence par un # -->
+  <div id="entete">
+    <h1>Inventaire des dispositifs médicaux</h1>
+    <ul id="menu">
+        <!--ul est une liste non ordonnée entière -->
+        <!--li est une ligne de la liste avec une puce automatique -->
+        <!--une puce automatique est créer par defaut avant chaque élément -->
+      <li><a href="#liste">Liste</a></li>
+      <li><a href="#recherche">Recherche</a></li>
+      <li><a href="#ajout">Ajouter</a></li>
+    </ul>
+  </div>
+ <!--On va commence le contenu du formulaire -->
+  <div id="contenu">
+    <!-- id c est contenu-->
+ 
+    <!-- US4 : recherche et filtres -->
+    <div class="bloc" id="recherche">
+      <h2>Rechercher un équipement</h2>
+      <form action="#" method="get">
+        <!--C’est la balise qui ouvre un formulaire :-->
+        <div class="ligne">
+          <div class="champ">
+            <label for="r-nom">Nom</label>
+            <input type="text" id="r-nom" name="nom" placeholder="Ex : Défibrillateur">
+            <!--input permet de créer une zone de texte -->
+          </div>
+          <div class="champ">
+            <label for="r-type">Type</label>
+            <select id="r-type" name="type">
+              <option value="">Tous</option>
+              <option>Moniteur</option>
+              <option>Pompe</option>
+              <option>Défibrillateur</option>
+              <option>Échographe</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="r-service">Service</label>
+            <select id="r-service" name="service">
+                <!--label permet d'écrire un titre au dessus d'une zone de texte-->
+                <!--option permet de rajouter des valeurs dans la liste deroulante-->
+              <option value="">Tous</option>
+              <option>Urgences</option>
+              <option>Réanimation</option>
+              <option>Cardiologie</option>
+              <option>Radiologie</option>
+            </select>
+          </div>
+            <!--l id et le name permettent l'identification du champs -->
+          <div class="champ">
+            <label for="r-etat">État</label>
+            <select id="r-etat" name="etat">
+              <option value="">Tous</option>
+              <option>En service</option>
+              <option>En panne</option>
+              <option>En maintenance</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Rechercher</button>
+        <button type="reset" class="secondaire">Effacer</button>
+      </form>
+    </div>
+ 
+    <!-- US2 : liste des équipements -->
+    <div class="bloc" id="liste"> 
+        <!--pour le h2 on a crée une classe spécifique bloc -->
+      <h2>Liste des équipements</h2>
+      <!-- le tableau conteneur sert a créer un défilement si la page est trop longue-->
+      <div class="tableau-conteneur">
+        <table>
+          <thead>
+            <!-- thead c'est la ligne des titres du tableau -->
+            <tr>
+              <th>Nom</th>
+              <th>Type</th>
+              <th>Marque</th>
+              <th>Modèle</th>
+              <th>N° de série</th>
+              <th>Service</th>
+              <th>État</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- tbody c'est le coeur du tableau -->
+             <!--tr c'est pour une ligne du tableau -->
+            <tr>
+                <!--td c'est pour une cellule du tableau tu 3mmmmrrr-->
+              <td>Moniteur patient 01</td>
+              <td>Moniteur</td>
+              <td>Philips</td>
+              <td>MX450</td>
+              <td>SN-100245</td>
+              <td>Réanimation</td>
+              <td><span class="etat en-service">En service</span></td>
+              <td>
+                <a href="#" class="lien">Détails</a>
+                <a href="#" class="lien">Modifier</a>
+                <a href="#" class="lien danger">Supprimer</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Pompe à perfusion 07</td>
+              <td>Pompe</td>
+              <td>B. Braun</td>
+              <td>Infusomat</td>
+              <td>SN-208831</td>
+              <td>Urgences</td>
+              <td><span class="etat en-panne">En panne</span></td>
+              <td>
+                <a href="#" class="lien">Détails</a>
+                <a href="#" class="lien">Modifier</a>
+                <a href="#" class="lien danger">Supprimer</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Défibrillateur 03</td>
+              <td>Défibrillateur</td>
+              <td>Zoll</td>
+              <td>R Series</td>
+              <td>SN-331920</td>
+              <td>Cardiologie</td>
+              <td><span class="etat en-maintenance">En maintenance</span></td>
+              <td>
+                <a href="#" class="lien">Détails</a>
+                <a href="#" class="lien">Modifier</a>
+                <a href="#" class="lien danger">Supprimer</a>
+              </td>
+            </tr>
+            <tr>
+              <td>Échographe 02</td>
+              <td>Échographe</td>
+              <td>GE Healthcare</td>
+              <td>Vivid T8</td>
+              <td>SN-447105</td>
+              <td>Radiologie</td>
+              <td><span class="etat en-service">En service</span></td>
+              <td>
+                <a href="#" class="lien">Détails</a>
+                <a href="#" class="lien">Modifier</a>
+                <a href="#" class="lien danger">Supprimer</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+ 
+    <!-- US1 et US3 : ajout / modification -->
+    <div class="bloc" id="ajout">
+      <h2>Ajouter ou modifier un équipement</h2>
+      <form action="#" method="post">
+        <div class="ligne">
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" required>
+          </div>
+          <div class="champ">
+            <label for="type">Type</label>
+            <input type="text" id="type" name="type" required>
+          </div>
+          <div class="champ">
+            <label for="marque">Marque</label>
+            <input type="text" id="marque" name="marque">
+          </div>
+        </div>
+        <div class="ligne">
+          <div class="champ">
+            <label for="modele">Modèle</label>
+            <input type="text" id="modele" name="modele">
+          </div>
+          <div class="champ">
+            <label for="serie">Numéro de série</label>
+            <input type="text" id="serie" name="serie" required>
+          </div>
+          <div class="champ">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choisir…</option>
+              <option>Urgences</option>
+              <option>Réanimation</option>
+              <option>Cardiologie</option>
+              <option>Radiologie</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="etat">État</label>
+            <select id="etat" name="etat" required>
+              <option>En service</option>
+              <option>En panne</option>
+              <option>En maintenance</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Enregistrer</button>
+        <button type="reset" class="secondaire">Annuler</button>
+      </form>
+    </div>
+ 
+  </div>
+ 
+  <div id="pied">
+    <p>Projet de groupe 2 – Gestion de l'inventaire des dispositifs médicaux</p>
+  </div>
+     <script src="pop.js"></script>
+
+</body>
+</html>
